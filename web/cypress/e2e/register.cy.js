@@ -1,6 +1,7 @@
 /// <reference types="Cypress" /> 
 
 //import cypress from 'cypress';
+import cypress from 'cypress';
 import data from '../fixtures/orphanages.json'
 
 describe('Cadastro de orfanatos', ()=>{
@@ -12,6 +13,8 @@ describe('Cadastro de orfanatos', ()=>{
         cy.get('legend')
             .should('be.visible')
             .should('have.text', 'Cadastro')
+
+        
 
         cy.get('input[name=name]').type(orphanages.name)
 
@@ -26,3 +29,8 @@ describe('Cadastro de orfanatos', ()=>{
     })
    
 });
+
+Cypress.Commands.add('setMapPosition', (position) => {
+    window.localStorage.setItem('hope-qa:latitude', position.latitude)
+    window.localStorage.setItem('hope-qa:longetude', position.longitude)
+})
