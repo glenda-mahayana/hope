@@ -84,7 +84,7 @@ export default function OrphanagesMap() {
 
 const setLSLocation = (latitude, longitude) => {
   localStorage.setItem('hope-qa:latitude', latitude)
-  localStorage.setItem('hope-qa:longetude', longitude)
+  localStorage.setItem('hope-qa:longitude', longitude)
 }
 
   const Markers = () => {
@@ -152,12 +152,14 @@ const setLSLocation = (latitude, longitude) => {
       name,
       description,
       location: {
-        latitude: selectedPosition[0] ? selectedPosition[0] : 0,
-        longitude: selectedPosition[1] ? selectedPosition[1] : 0,
+        latitude: localStorage.getItem('hope-qa:latitude'),
+        longitude: localStorage.getItem('hope-qa:longitude'),
       },
       images,
       opening_hours,
     };
+
+    //console.log(payload)
 
     try {
       await dataSchema.validate(payload, { abortEarly: false });
@@ -191,12 +193,12 @@ const setLSLocation = (latitude, longitude) => {
     const data = new FormData();
 
  //localStorage.setItem('hope-qa:latitude', latitude)
-  //localStorage.setItem('hope-qa:longetude', longitude)
+  //localStorage.setItem('hope-qa:longitude', longitude)
 
     data.append("name", name);
     data.append("description", description);
     data.append("latitude", localStorage.getItem('hope-qa:latitude'));
-    data.append("longitude", localStorage.getItem('hope-qa:longetude'));
+    data.append("longitude", localStorage.getItem('hope-qa:longitude'));
     data.append("opening_hours", opening_hours);
     data.append("open_on_weekends", String(open_on_weekends));
 
