@@ -1,14 +1,15 @@
 /// <reference types="Cypress" /> 
 
-//import cypress from 'cypress';
 import data from '../fixtures/orphanages.json'
-
 import { faker } from '@faker-js/faker'
 
 describe('Cadastro de orfanatos', () => {
 
     it('deve cadastrar um novo orfanato', () => {
         const orphanages = data.create
+
+       // cy.deleteMany({name: orphanages.name}, {collection: 'orphanages'})
+
         cy.visit('http://localhost:3000/orphanages/create')
 
         cy.get('legend')
