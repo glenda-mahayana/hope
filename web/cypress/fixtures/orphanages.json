@@ -9,10 +9,15 @@
             "longitude": -48.380673715002274
         }
     },
-    "other": {
+    "duplicate": {
         "name": "Casa Novo Amanhã",
         "description": "Orfanato que proporciona ambiente seguro, atendimento humanizado e suporte educacional para crianças acolhidas, incentivando autonomia, convivência comunitária e fortalecimento dos vínculos familiares sempre que possível.",
-        "opening_hours": "Segunda a Sexta: 08:30 às 17:30 | Visitas aos sábados: 09:00 às 12:00"
+        "opening_hours": "Segunda a Sexta: 08:30 às 17:30 | Visitas aos sábados: 09:00 às 12:00",
+        "open_on_weekends": "Sim",
+        "position": {
+            "latitude": -27.4509102,
+            "longitude": -48.3835499
+        }
     },
     "other2": {
         "name": "Lar Caminho da Paz",
