@@ -1,7 +1,7 @@
 {
     "create": {
         "name": "Lar Esperança",
-        "description": "Instituição dedicada ao acolhimento de crianças e adolescentes em situação de vulnerabilidade, oferecendo alimentação, educação, atividades recreativas, apoio psicológico e acompanhamento social para promover desenvolvimento saudável.",
+        "description": "Instituição dedicada ao acolhimento de crianças e adolescentes eSegunda a Sexta: 08:00 às 18:00 | Plantão residencial: 24 horasm situação de vulnerabilidade, oferecendo alimentação, educação, atividades recreativas, apoio psicológico e acompanhamento social para promover desenvolvimento saudável.",
         "opening_hours": "Segunda a Sexta: 08:00 às 18:00 | Plantão residencial: 24 horas",
         "open_on_weekends": "Sim",
         "position": {
@@ -10,7 +10,7 @@
         }
     },
     "duplicate": {
-        "name": "Casa Novo Amanhã",
+        "name": "Casa Novos Amanhã",
         "description": "Orfanato que proporciona ambiente seguro, atendimento humanizado e suporte educacional para crianças acolhidas, incentivando autonomia, convivência comunitária e fortalecimento dos vínculos familiares sempre que possível.",
         "opening_hours": "Segunda a Sexta: 08:30 às 17:30 | Visitas aos sábados: 09:00 às 12:00",
         "open_on_weekends": "Sim",

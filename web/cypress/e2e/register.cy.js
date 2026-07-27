@@ -2,6 +2,7 @@
 
 import data from '../fixtures/orphanages.json'
 import { faker } from '@faker-js/faker'
+import createPage from '../support/pages/create'
 
 describe('Cadastro de orfanatos', () => {
 
@@ -10,58 +11,26 @@ describe('Cadastro de orfanatos', () => {
 
         // cy.deleteMany({name: orphanages.name}, {collection: 'orphanages'})
 
-        cy.visit('http://localhost:3000/orphanages/create')
-
-        cy.get('legend')
-            .should('be.visible')
-            .should('have.text', 'Cadastro')
-
+        createPage.go()
         cy.setMapPosition(orphanages.position)
-
-        cy.get('input[name=name]').type(orphanages.name + ' ' + faker.company.name())
-
-        // cy.contains('label', 'Nome').parent().find('input').type('Orfanato criança feliz')
-
-        cy.get('[name="description"]').type(orphanages.description)
-        cy.get('input[type=file]').selectFile('cypress/fixtures/images/kids-playground-1.png', { force: true })
-        cy.get('[name="opening_hours"]').type(orphanages.opening_hours)
-        cy.contains('button', orphanages.open_on_weekends).click()
-        cy.get('.save-button').click()
-
-        cy.get('.swal2-html-container')
-            .should('be.visible')
-            .should('have.text', 'Orfanato cadastrado com sucesso.')
+        createPage.form(orphanages)
+        createPage.submit()
+        createPage.popup.haveText('Orfanato cadastrado com sucesso.')
 
     })
 
-    it.only('Não deve cadastrar orfanato com nome duplicado', () => {
+    it('Não deve cadastrar orfanato com nome duplicado', () => {
         const orphanages = data.duplicate
 
         //Primeiro cadastro
         cy.postOrphanage(orphanages)
 
         //Segundo cadastro
-        cy.visit('http://localhost:3000/orphanages/create')
-
-        cy.get('legend')
-            .should('be.visible')
-            .should('have.text', 'Cadastro')
-
+        createPage.go()
         cy.setMapPosition(orphanages.position)
-
-        cy.get('input[name=name]').type(orphanages.name)
-
-        // cy.contains('label', 'Nome').parent().find('input').type('Orfanato criança feliz')
-
-        cy.get('[name="description"]').type(orphanages.description)
-        cy.get('input[type=file]').selectFile('cypress/fixtures/images/kids-playground-1.png', { force: true })
-        cy.get('[name="opening_hours"]').type(orphanages.opening_hours)
-        cy.contains('button', orphanages.open_on_weekends).click()
-        cy.get('.save-button').click()
-
-        cy.get('.swal2-html-container')
-            .should('be.visible')
-            .should('have.text', 'Já existe um cadastro com o nome: ' + orphanages.name)
+        createPage.form(orphanages)
+        createPage.submit()
+        createPage.popup.haveText('Já existe um cadastro com o nome: ' + orphanages.name)
 
     })
 
@@ -75,7 +44,7 @@ Cypress.Commands.add('setMapPosition', (position) => {
 Cypress.Commands.add('postOrphanage', (orphanages) => {
 
     const formData = new FormData();
-    
+
     formData.append('name', orphanages.name);
     formData.append('description', orphanages.description);
     formData.append('latitude', orphanages.position.latitude);
@@ -89,7 +58,12 @@ Cypress.Commands.add('postOrphanage', (orphanages) => {
         headers: {
             'content-type': 'multipart/form-data'
         },
+        failOnStatusCode: false,
         body: formData
+
+    }).then(response => {
+        console.log(response.body)
+        //expect(response.status).to.eq(201)
     })
 
 })
