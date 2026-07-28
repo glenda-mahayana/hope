@@ -23,7 +23,7 @@ class CreatePage {
         // cy.contains('label', 'Nome').parent().find('input').type('Orfanato criança feliz')
 
         cy.get('[name="description"]').type(orphanages.description)
-        cy.get('input[type=file]').selectFile('cypress/fixtures/images/kids-playground-1.png', { force: true })
+        cy.get('input[type=file]').selectFile('cypress/fixtures/images/' + orphanages.image, { force: true })
         cy.get('[name="opening_hours"]').type(orphanages.opening_hours)
         cy.contains('button', orphanages.open_on_weekends).click()
     }

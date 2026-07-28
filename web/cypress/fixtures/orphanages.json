@@ -7,7 +7,8 @@
         "position": {
             "latitude": -27.46073504928444,
             "longitude": -48.380673715002274
-        }
+        },
+         "image": "kids-playground-1.png"
     },
     "duplicate": {
         "name": "Casa Novos Amanhã",
@@ -17,11 +18,18 @@
         "position": {
             "latitude": -27.4509102,
             "longitude": -48.3835499
-        }
+        },
+        "image": "kids-playground-5.png"
     },
-    "other2": {
+    "map": {
         "name": "Lar Caminho da Paz",
         "description": "Espaço voltado ao acolhimento institucional de crianças e adolescentes, com acompanhamento pedagógico, atividades culturais, esportivas e atendimento especializado para garantir proteção integral e desenvolvimento social.",
-        "opening_hours": "Todos os dias: 24 horas | Atendimento administrativo: 08:00 às 17:00"
+        "opening_hours": "Todos os dias: 24 horas | Atendimento administrativo: 08:00 às 17:00",
+         "position": {
+            "latitude": -27.45254755684745,
+            "longitude": -48.40886364439069
+        },
+        "image": "kids-playground-7.png"
+
     }
 }
